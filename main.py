@@ -72,6 +72,13 @@ def audit(text):
     for name, present in beats.items():
         if not present:
             problems.append(f"missing beat: {name}")
+    # Second pass: the excuse must stay a report, never a plea.
+    # Exactly two sentences (incident, then re-labelled crumbs),
+    # and the robot speaks in first person throughout.
+    if text.count(".") != 2:
+        problems.append("incident plus cover-up: two sentences")
+    if text.count("my ") + text.count("I ") < 2:
+        problems.append("the robot must own the report")
     lowered = text.lower()
     for banned in ("battery", "thought it was for me", "sorry"):
         if banned in lowered:
